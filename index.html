@@ -1,422 +1,343 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
+  <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WorkZone - Find Your Perfect Work</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f5f0">
+    <meta name="description" content="Find part-time shifts and flexible local work that fit your schedule with WorkZone.">
+    <title>WorkZone — Good work, on your terms</title>
     <link rel="stylesheet" href="styles.css">
-</head>
-<body>
-    <header class="header">
-        <div class="container">
-            <div class="header-content">
-                <a href="#" class="logo">
-                    <img src="logo.jpg" alt="WorkZone Logo" class="logo-img">
-                    <span class="logo-text">WorkZone</span>
-                </a>
-                <nav class="header-nav">
-                    <a href="#jobs">Explore Jobs</a>
-                    <a href="#features">Why WorkZone</a>
-                    <a href="#stories">Success Stories</a>
-                </nav>
-                <div class="auth-buttons">
-                    <button class="btn btn-secondary" type="button" data-open-modal="loginModal">Sign in</button>
-                    <button class="btn btn-primary" type="button" data-open-modal="registerModal">Post employer</button>
-                </div>
-            </div>
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="page-shell header-inner">
+        <a class="brand" href="#" aria-label="WorkZone home">
+          <span class="brand-mark" aria-hidden="true">w.</span>
+          <span>workzone</span>
+        </a>
+
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primaryNav">
+          <span class="sr-only">Toggle navigation</span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <nav class="primary-nav" id="primaryNav" aria-label="Main navigation">
+          <a href="#opportunities">Find work</a>
+          <a href="#how-it-works">How it works</a>
+          <a href="#for-employers">For employers</a>
+        </nav>
+
+        <div class="header-actions">
+          <button class="text-button" type="button" data-preview="signin">Sign in</button>
+          <button class="button button-dark button-small" type="button" data-preview="signup">Sign up <span aria-hidden="true">↗</span></button>
         </div>
+
+      </div>
     </header>
 
-    <section class="hero">
-        <div class="container hero-grid">
-            <div class="hero-content">
-                <span class="eyebrow">Trusted by 500+ local employers</span>
-                <h1 class="hero-title">Find flexible work that matches your life.</h1>
-                <p class="hero-description">Browse verified gigs, discover exciting opportunities and apply in minutes with a polished, modern experience.</p>
-
-                <div class="hero-search">
-                    <input type="text" placeholder="Search jobs, cities or skills" class="search-input" id="searchInput">
-                    <select class="search-select" id="categoryFilter">
-                        <option value="all">All categories</option>
-                        <option value="creative">Creative</option>
-                        <option value="delivery">Delivery</option>
-                        <option value="service">Service</option>
-                        <option value="care">Care</option>
-                    </select>
-                    <select class="search-select" id="locationFilter">
-                        <option value="all">Any location</option>
-                        <option value="mumbai">Mumbai</option>
-                        <option value="delhi">Delhi</option>
-                        <option value="bangalore">Bangalore</option>
-                        <option value="remote">Remote</option>
-                    </select>
-                    <button class="btn btn-primary search-btn" type="button" data-search>Search</button>
-                </div>
-
-                <div class="quick-tags">
-                    <span>⚡ Instant matching</span>
-                    <span>✅ Verified employers</span>
-                    <span>💸 Fast payouts</span>
-                </div>
-
-                <div class="hero-stats">
-                    <div class="stat">
-                        <span class="stat-number">10K+</span>
-                        <span class="stat-label">Jobs Available</span>
-                    </div>
-                    <div class="stat">
-                        <span class="stat-number">5K+</span>
-                        <span class="stat-label">Happy Workers</span>
-                    </div>
-                    <div class="stat">
-                        <span class="stat-number">500+</span>
-                        <span class="stat-label">Employers</span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="hero-panel">
-                <div class="panel-card highlight">
-                    <p class="panel-label">Featured today</p>
-                    <h3>Remote Graphic Design</h3>
-                    <p>Perfect for creators who love flexible deadlines and premium clients.</p>
-                    <button class="btn btn-primary" type="button" data-apply-job="Graphic Designer">Apply now</button>
-                </div>
-                <div class="panel-card">
-                    <p class="panel-label">New this week</p>
-                    <h3>120+ fresh openings</h3>
-                    <p>From local gigs to remote contracts, there is always something new.</p>
-                </div>
-            </div>
+    <main>
+      <section class="hero page-shell" aria-labelledby="heroTitle">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> A better way to pick up work</p>
+          <h1 id="heroTitle">Good work.<br><em>On your terms.</em></h1>
+          <p class="hero-description">Find a shift that fits your day, your plans and the way you want to work.</p>
+          <a class="text-link hero-link" href="#opportunities">See what's out there <span aria-hidden="true">↓</span></a>
         </div>
-    </section>
 
-    <section class="trust-strip">
-        <div class="container trust-row">
-            <span>🏆 4.9/5 average worker rating</span>
-            <span>📈 2x faster hiring</span>
-            <span>🧠 Smart recommendations</span>
+        <aside class="hero-note" aria-label="WorkZone at a glance">
+          <div class="note-topline">
+            <span class="note-label">THE WORKZONE WAY</span>
+            <span class="note-spark" aria-hidden="true">✳</span>
+          </div>
+          <p class="note-quote">“A good shift should fit into your life — not the other way around.”</p>
+          <div class="note-rule"></div>
+          <div class="note-bottom">
+            <span>Local shifts, clearly laid out.</span>
+            <span class="note-arrow" aria-hidden="true">↗</span>
+          </div>
+          <span class="note-decoration" aria-hidden="true">w</span>
+        </aside>
+
+        <div class="hero-index" aria-hidden="true"><span>01</span> / FIND YOUR NEXT SHIFT</div>
+      </section>
+
+      <section class="search-band" aria-label="Search flexible work">
+        <div class="page-shell search-wrap">
+          <form class="search-form" id="jobSearch">
+            <label class="search-field search-keyword">
+              <span class="field-icon" aria-hidden="true">⌕</span>
+              <span class="field-copy">
+                <span class="field-label">I'M LOOKING FOR</span>
+                <input id="searchInput" type="search" placeholder="Job title, skill or company" autocomplete="off">
+              </span>
+            </label>
+            <div class="search-field search-location">
+              <span class="field-icon location-icon" aria-hidden="true">⌖</span>
+              <div class="field-copy">
+                <span class="field-label">WORK NEAR</span>
+                <div class="location-choice">
+                  <div class="location-picker" id="locationPicker">
+                    <button class="location-trigger" id="locationTrigger" type="button" aria-expanded="false" aria-controls="locationMenu">
+                      <span id="selectedLocationText">Anywhere in India</span>
+                      <span class="location-chevron" aria-hidden="true">⌄</span>
+                    </button>
+                    <div class="location-menu" id="locationMenu" hidden>
+                      <label class="location-search">
+                        <span aria-hidden="true">⌕</span>
+                        <span class="sr-only">Search locations</span>
+                        <input id="locationSearch" type="search" placeholder="Search a city" autocomplete="off">
+                      </label>
+                      <ul class="location-options" id="locationOptions">
+                        <li><button class="location-option is-selected" type="button" data-location-choice="all" data-location-name="Anywhere in India" aria-label="Anywhere in India, loading sample shift count" aria-pressed="true"><span><strong>Anywhere in India</strong><small>Browse every city</small></span><span class="location-count" data-location-count="all">—</span></button></li>
+                        <li><button class="location-option" type="button" data-location-choice="bengaluru" data-location-name="Bengaluru" aria-label="Bengaluru, loading sample shift count" aria-pressed="false"><span><strong>Bengaluru</strong><small>Karnataka</small></span><span class="location-count" data-location-count="bengaluru">—</span></button></li>
+                        <li><button class="location-option" type="button" data-location-choice="chennai" data-location-name="Chennai" aria-label="Chennai, loading sample shift count" aria-pressed="false"><span><strong>Chennai</strong><small>Tamil Nadu</small></span><span class="location-count" data-location-count="chennai">—</span></button></li>
+                        <li><button class="location-option" type="button" data-location-choice="delhi" data-location-name="Delhi" aria-label="Delhi, loading sample shift count" aria-pressed="false"><span><strong>Delhi</strong><small>National Capital Region</small></span><span class="location-count" data-location-count="delhi">—</span></button></li>
+                        <li><button class="location-option" type="button" data-location-choice="hyderabad" data-location-name="Hyderabad" aria-label="Hyderabad, loading sample shift count" aria-pressed="false"><span><strong>Hyderabad</strong><small>Telangana</small></span><span class="location-count" data-location-count="hyderabad">—</span></button></li>
+                        <li><button class="location-option" type="button" data-location-choice="mumbai" data-location-name="Mumbai" aria-label="Mumbai, loading sample shift count" aria-pressed="false"><span><strong>Mumbai</strong><small>Maharashtra</small></span><span class="location-count" data-location-count="mumbai">—</span></button></li>
+                        <li><button class="location-option" type="button" data-location-choice="pune" data-location-name="Pune" aria-label="Pune, loading sample shift count" aria-pressed="false"><span><strong>Pune</strong><small>Maharashtra</small></span><span class="location-count" data-location-count="pune">—</span></button></li>
+                        <li><button class="location-option" type="button" data-location-choice="remote" data-location-name="Remote" aria-label="Remote, loading sample shift count" aria-pressed="false"><span><strong>Remote</strong><small>Work from anywhere</small></span><span class="location-count" data-location-count="remote">—</span></button></li>
+                      </ul>
+                      <p class="location-no-matches" id="locationNoMatches" hidden>No matching locations.</p>
+                    </div>
+                  </div>
+                  <button class="location-button" id="useMyLocation" type="button">
+                    <span class="location-button-icon" aria-hidden="true">◎</span>
+                    <span id="locationButtonText">Use my location</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <button class="button button-orange search-button" type="submit">Show matching shifts <span aria-hidden="true">→</span></button>
+          </form>
+          <p class="location-status" id="locationStatus" role="status" aria-live="polite" hidden></p>
         </div>
-    </section>
+      </section>
 
-    <section class="jobs-section" id="jobs">
-        <div class="container">
-            <div class="section-header">
-                <div>
-                    <span class="eyebrow">Popular opportunities</span>
-                    <h2 class="section-title">Discover work that fits your style</h2>
-                </div>
-                <a href="#features" class="section-link">See why people love it</a>
-            </div>
-
-            <div class="filter-chips">
-                <button class="chip active" data-filter="all">All</button>
-                <button class="chip" data-filter="creative">Creative</button>
-                <button class="chip" data-filter="delivery">Delivery</button>
-                <button class="chip" data-filter="service">Service</button>
-                <button class="chip" data-filter="care">Care</button>
-            </div>
-
-            <div class="jobs-grid" id="jobsGrid">
-                <article class="job-card" data-category="creative" data-location="mumbai" data-type="freelance">
-                    <div class="job-top">
-                        <span class="job-badge featured">Featured</span>
-                        <span class="job-badge">Remote</span>
-                    </div>
-                    <h3>Freelance Painter</h3>
-                    <p class="job-location">Mumbai, India</p>
-                    <p class="job-description">Creative residential and commercial painting projects with flexible hours and premium pay.</p>
-                    <div class="job-meta">
-                        <span>₹1,500/day</span>
-                        <span>Flexible</span>
-                    </div>
-                    <button class="btn btn-secondary small" type="button" data-apply-job="Freelance Painter">Apply now</button>
-                </article>
-
-                <article class="job-card" data-category="delivery" data-location="delhi" data-type="part-time">
-                    <div class="job-top">
-                        <span class="job-badge urgent">Urgent</span>
-                        <span class="job-badge">Vehicle</span>
-                    </div>
-                    <h3>Delivery Driver</h3>
-                    <p class="job-location">Delhi, India</p>
-                    <p class="job-description">Reliable part-time delivery gigs, excellent rates and quick onboarding for busy schedules.</p>
-                    <div class="job-meta">
-                        <span>₹18,000/mo</span>
-                        <span>Part-time</span>
-                    </div>
-                    <button class="btn btn-secondary small" type="button" data-apply-job="Delivery Driver">Apply now</button>
-                </article>
-
-                <article class="job-card" data-category="service" data-location="bangalore" data-type="full-time">
-                    <div class="job-top">
-                        <span class="job-badge">Training</span>
-                        <span class="job-badge">Full-time</span>
-                    </div>
-                    <h3>House Cleaner</h3>
-                    <p class="job-location">Bangalore, India</p>
-                    <p class="job-description">Help maintain homes and offices with supportive teams, flexible shift options and steady work.</p>
-                    <div class="job-meta">
-                        <span>₹22,000/mo</span>
-                        <span>Full-time</span>
-                    </div>
-                    <button class="btn btn-secondary small" type="button" data-apply-job="House Cleaner">Apply now</button>
-                </article>
-
-                <article class="job-card" data-category="service" data-location="pune" data-type="weekend">
-                    <div class="job-top">
-                        <span class="job-badge">Weekend</span>
-                        <span class="job-badge">Event</span>
-                    </div>
-                    <h3>Event Staff</h3>
-                    <p class="job-location">Pune, India</p>
-                    <p class="job-description">Perfect for students and energetic professionals who love fast-paced event environments.</p>
-                    <div class="job-meta">
-                        <span>₹800/event</span>
-                        <span>Weekend</span>
-                    </div>
-                    <button class="btn btn-secondary small" type="button" data-apply-job="Event Staff">Apply now</button>
-                </article>
-
-                <article class="job-card" data-category="care" data-location="chennai" data-type="seasonal">
-                    <div class="job-top">
-                        <span class="job-badge">Outdoor</span>
-                        <span class="job-badge">Seasonal</span>
-                    </div>
-                    <h3>Gardener</h3>
-                    <p class="job-location">Chennai, India</p>
-                    <p class="job-description">Seasonal outdoor work with tools provided and positive, team-first surroundings.</p>
-                    <div class="job-meta">
-                        <span>₹1,200/day</span>
-                        <span>Seasonal</span>
-                    </div>
-                    <button class="btn btn-secondary small" type="button" data-apply-job="Gardener">Apply now</button>
-                </article>
-
-                <article class="job-card" data-category="care" data-location="hyderabad" data-type="flexible">
-                    <div class="job-top">
-                        <span class="job-badge">Flexible</span>
-                        <span class="job-badge">Pet care</span>
-                    </div>
-                    <h3>Pet Sitter</h3>
-                    <p class="job-location">Hyderabad, India</p>
-                    <p class="job-description">Care for pets while owners are away with flexible schedules and a friendly community.</p>
-                    <div class="job-meta">
-                        <span>₹400/visit</span>
-                        <span>Flexible</span>
-                    </div>
-                    <button class="btn btn-secondary small" type="button" data-apply-job="Pet Sitter">Apply now</button>
-                </article>
-
-                <article class="job-card" data-category="service" data-location="kolkata" data-type="full-time">
-                    <div class="job-top">
-                        <span class="job-badge">Tips</span>
-                        <span class="job-badge">Fast-paced</span>
-                    </div>
-                    <h3>Waiter/Waitress</h3>
-                    <p class="job-location">Kolkata, India</p>
-                    <p class="job-description">Join restaurants that value service, teamwork and guest experience with growth opportunities.</p>
-                    <div class="job-meta">
-                        <span>₹20,000/mo</span>
-                        <span>Full-time</span>
-                    </div>
-                    <button class="btn btn-secondary small" type="button" data-apply-job="Waiter/Waitress">Apply now</button>
-                </article>
-
-                <article class="job-card" data-category="creative" data-location="remote" data-type="freelance">
-                    <div class="job-top">
-                        <span class="job-badge featured">Top pick</span>
-                        <span class="job-badge">Remote</span>
-                    </div>
-                    <h3>Graphic Designer</h3>
-                    <p class="job-location">Remote</p>
-                    <p class="job-description">Create eye-catching visuals for clients with flexible freelance projects and strong earning potential.</p>
-                    <div class="job-meta">
-                        <span>₹2,000/project</span>
-                        <span>Freelance</span>
-                    </div>
-                    <button class="btn btn-secondary small" type="button" data-apply-job="Graphic Designer">Apply now</button>
-                </article>
-            </div>
-
-            <p id="applicationMessage" class="form-message" role="status" aria-live="polite"></p>
-            <p id="noResults" class="no-results">No jobs found matching your filters yet.</p>
+      <section class="opportunities-section page-shell" id="opportunities" aria-labelledby="jobsTitle">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow section-eyebrow">A few good places to start</p>
+            <h2 id="jobsTitle">Work worth showing up for<span class="heading-period">.</span></h2>
+          </div>
+          <p class="heading-aside">Preview listings, not live vacancies.<br>Pick a city to see 50+ sample shifts.</p>
         </div>
-    </section>
 
-    <section class="features" id="features">
-        <div class="container">
-            <h2 class="section-title">Why Choose WorkZone?</h2>
-            <div class="features-grid">
-                <div class="feature-card">
-                    <div class="feature-icon">🔍</div>
-                    <h3>Smart discovery</h3>
-                    <p>Use filters and smart search to discover relevant opportunities in seconds.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">🛡️</div>
-                    <h3>Verified employers</h3>
-                    <p>Work with trusted people and keep every interaction secure and professional.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">⏰</div>
-                    <h3>Flexible schedules</h3>
-                    <p>Choose from short-term gigs, weekend roles or long-term career growth.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">📱</div>
-                    <h3>Designed for mobile</h3>
-                    <p>Access everything on the go with a clean, responsive interface.</p>
-                </div>
-            </div>
+        <div class="listing-toolbar">
+          <div class="category-filters" role="group" aria-label="Filter jobs by category">
+            <button class="filter-chip is-active" type="button" data-filter="all" aria-pressed="true">All work</button>
+            <button class="filter-chip" type="button" data-filter="hospitality" aria-pressed="false">Hospitality</button>
+            <button class="filter-chip" type="button" data-filter="retail" aria-pressed="false">Retail</button>
+            <button class="filter-chip" type="button" data-filter="delivery" aria-pressed="false">Delivery</button>
+            <button class="filter-chip" type="button" data-filter="creative" aria-pressed="false">Creative</button>
+            <button class="filter-chip" type="button" data-filter="care" aria-pressed="false">Care</button>
+            <button class="filter-chip saved-filter" type="button" data-filter="saved" aria-pressed="false">
+              <span aria-hidden="true">♡</span> Saved <span class="saved-count" id="savedCount">0</span>
+            </button>
+          </div>
+          <p class="result-count" id="resultCount" aria-live="polite"></p>
         </div>
-    </section>
 
-    <section class="process">
-        <div class="container">
-            <h2 class="section-title">How it works</h2>
-            <div class="process-grid">
-                <div class="process-card">
-                    <span>1</span>
-                    <h3>Search</h3>
-                    <p>Find roles by skill, city or category in just a few clicks.</p>
-                </div>
-                <div class="process-card">
-                    <span>2</span>
-                    <h3>Apply</h3>
-                    <p>Use a simple profile and apply instantly to the jobs you love.</p>
-                </div>
-                <div class="process-card">
-                    <span>3</span>
-                    <h3>Get hired</h3>
-                    <p>Connect with employers and start earning confidently.</p>
-                </div>
-            </div>
+        <div class="api-error" id="apiError" role="alert" hidden>
+          <p id="apiErrorMessage"></p>
+          <button class="text-link" type="button" id="retryJobs">Try again <span aria-hidden="true">↗</span></button>
         </div>
-    </section>
 
-    <section class="testimonials" id="stories">
-        <div class="container">
-            <h2 class="section-title">What Our Users Say</h2>
-            <div class="testimonials-grid">
-                <div class="testimonial-card">
-                    <p>“WorkZone helped me find flexible painting work that fit my schedule perfectly.”</p>
-                    <div class="testimonial-author">
-                        <span class="author-name">Raj Patel</span>
-                        <span class="author-role">Freelance Painter</span>
-                    </div>
+        <div class="jobs-layout">
+          <div class="job-list" id="jobsGrid">
+            <article class="job-card" data-category="hospitality" data-location="mumbai">
+              <div class="company-mark mark-terracotta" aria-hidden="true">S</div>
+              <div class="job-main">
+                <div class="job-heading-line">
+                  <div>
+                    <p class="company-name">Sunday Market</p>
+                    <h3>Weekend café crew</h3>
+                  </div>
+                  <span class="job-kind">Weekend</span>
                 </div>
-                <div class="testimonial-card">
-                    <p>“As an employer, posting jobs is simple and I receive quality candidates fast.”</p>
-                    <div class="testimonial-author">
-                        <span class="author-name">Priya Sharma</span>
-                        <span class="author-role">Business Owner</span>
-                    </div>
+                <p class="job-details"><span>Mumbai, Bandra</span><span aria-hidden="true">·</span><span>Sat &amp; Sun</span></p>
+                <div class="job-bottom-line">
+                  <span class="pay">₹900 <small>/ shift</small></span>
+                  <button class="apply-button" type="button" data-apply-job="Weekend café crew">View shift <span aria-hidden="true">↗</span></button>
                 </div>
-                <div class="testimonial-card">
-                    <p>“The interface is smooth, modern and made applying for work incredibly easy.”</p>
-                    <div class="testimonial-author">
-                        <span class="author-name">Amit Kumar</span>
-                        <span class="author-role">Delivery Driver</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+              </div>
+              <button class="save-button" type="button" data-save-job="cafe-crew" aria-label="Save Weekend café crew" aria-pressed="false"><span aria-hidden="true">♡</span></button>
+            </article>
 
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-section">
-                    <div class="footer-logo">
-                        <img src="logo.jpg" alt="WorkZone Logo" class="footer-logo-img">
-                        <span class="footer-logo-text">WorkZone</span>
+            <article class="job-card" data-category="delivery" data-location="bengaluru">
+              <div class="company-mark mark-leaf" aria-hidden="true">G</div>
+              <div class="job-main">
+                <div class="job-heading-line">
+                  <div>
+                    <p class="company-name">Green Basket Co.</p>
+                    <h3>Market delivery partner</h3>
+                  </div>
+                  <span class="job-kind">Part-time</span>
+                </div>
+                <p class="job-details"><span>Bengaluru, Indiranagar</span><span aria-hidden="true">·</span><span>Choose your hours</span></p>
+                <div class="job-bottom-line">
+                  <span class="pay">₹180 <small>/ hour</small></span>
+                  <button class="apply-button" type="button" data-apply-job="Market delivery partner">View shift <span aria-hidden="true">↗</span></button>
+                </div>
+              </div>
+              <button class="save-button" type="button" data-save-job="market-delivery" aria-label="Save Market delivery partner" aria-pressed="false"><span aria-hidden="true">♡</span></button>
+            </article>
+
+            <article class="job-card" data-category="retail" data-location="delhi">
+              <div class="company-mark mark-blue" aria-hidden="true">P</div>
+              <div class="job-main">
+                <div class="job-heading-line">
+                  <div>
+                    <p class="company-name">Paper &amp; Pine</p>
+                    <h3>Shop floor assistant</h3>
+                  </div>
+                  <span class="job-kind">Flexible</span>
+                </div>
+                <p class="job-details"><span>Delhi, Hauz Khas</span><span aria-hidden="true">·</span><span>3 afternoons / week</span></p>
+                <div class="job-bottom-line">
+                  <span class="pay">₹750 <small>/ shift</small></span>
+                  <button class="apply-button" type="button" data-apply-job="Shop floor assistant">View shift <span aria-hidden="true">↗</span></button>
+                </div>
+              </div>
+              <button class="save-button" type="button" data-save-job="shop-assistant" aria-label="Save Shop floor assistant" aria-pressed="false"><span aria-hidden="true">♡</span></button>
+            </article>
+
+            <article class="job-card" data-category="creative" data-location="remote">
+              <div class="company-mark mark-lilac" aria-hidden="true">M</div>
+              <div class="job-main">
+                <div class="job-heading-line">
+                  <div>
+                    <p class="company-name">Mango House Studio</p>
+                    <h3>Social media designer</h3>
+                  </div>
+                  <span class="job-kind">Remote</span>
+                </div>
+                <p class="job-details"><span>Work from anywhere</span><span aria-hidden="true">·</span><span>Project-based</span></p>
+                <div class="job-bottom-line">
+                  <span class="pay">₹3,500 <small>/ project</small></span>
+                  <button class="apply-button" type="button" data-apply-job="Social media designer">View shift <span aria-hidden="true">↗</span></button>
+                </div>
+              </div>
+              <button class="save-button" type="button" data-save-job="social-designer" aria-label="Save Social media designer" aria-pressed="false"><span aria-hidden="true">♡</span></button>
+            </article>
+
+            <article class="job-card" data-category="care" data-location="pune">
+              <div class="company-mark mark-yellow" aria-hidden="true">L</div>
+              <div class="job-main">
+                <div class="job-heading-line">
+                  <div>
+                    <p class="company-name">Little Steps Learning</p>
+                    <h3>After-school activity helper</h3>
+                  </div>
+                  <span class="job-kind">Weekdays</span>
+                </div>
+                <p class="job-details"><span>Pune, Kothrud</span><span aria-hidden="true">·</span><span>3:30–6:30 pm</span></p>
+                <div class="job-bottom-line">
+                  <span class="pay">₹500 <small>/ day</small></span>
+                  <button class="apply-button" type="button" data-apply-job="After-school activity helper">View shift <span aria-hidden="true">↗</span></button>
+                </div>
+              </div>
+              <button class="save-button" type="button" data-save-job="activity-helper" aria-label="Save After-school activity helper" aria-pressed="false"><span aria-hidden="true">♡</span></button>
+            </article>
+
+            <article class="job-card" data-category="hospitality" data-location="hyderabad">
+              <div class="company-mark mark-rose" aria-hidden="true">T</div>
+              <div class="job-main">
+                <div class="job-heading-line">
+                  <div>
+                    <p class="company-name">Table for Two</p>
+                    <h3>Event service staff</h3>
+                  </div>
+                  <span class="job-kind">One day</span>
+                </div>
+                <p class="job-details"><span>Hyderabad, Jubilee Hills</span><span aria-hidden="true">·</span><span>Saturday evening</span></p>
+                <div class="job-bottom-line">
+                  <span class="pay">₹1,200 <small>/ event</small></span>
+                  <button class="apply-button" type="button" data-apply-job="Event service staff">View shift <span aria-hidden="true">↗</span></button>
+                </div>
+              </div>
+              <button class="save-button" type="button" data-save-job="event-staff" aria-label="Save Event service staff" aria-pressed="false"><span aria-hidden="true">♡</span></button>
+            </article>
+
+            <template id="jobCardTemplate">
+              <article class="job-card">
+                <div class="company-mark" aria-hidden="true"></div>
+                <div class="job-main">
+                  <div class="job-heading-line">
+                    <div>
+                      <p class="company-name"></p>
+                      <h3></h3>
                     </div>
-                    <p class="footer-description">Connecting workers with opportunities. Find, apply and succeed.</p>
-                    <div class="social-links">
-                        <a href="#" class="social-link">📘</a>
-                        <a href="#" class="social-link">🐦</a>
-                        <a href="#" class="social-link">💼</a>
-                    </div>
+                    <span class="job-kind"></span>
+                  </div>
+                  <p class="job-details"><span class="job-area"></span><span aria-hidden="true">·</span><span class="job-schedule"></span></p>
+                  <div class="job-bottom-line">
+                    <span class="pay"><span class="job-pay"></span> <small class="job-pay-unit"></small></span>
+                    <button class="apply-button" type="button" data-apply-job="">View shift <span aria-hidden="true">↗</span></button>
+                  </div>
                 </div>
-                <div class="footer-section">
-                    <h4>Job seekers</h4>
-                    <ul>
-                        <li><a href="#">Browse jobs</a></li>
-                        <li><a href="#">Create profile</a></li>
-                        <li><a href="#">Job alerts</a></li>
-                    </ul>
-                </div>
-                <div class="footer-section">
-                    <h4>Employers</h4>
-                    <ul>
-                        <li><a href="#">Post a job</a></li>
-                        <li><a href="#">Find talent</a></li>
-                        <li><a href="#">Pricing</a></li>
-                    </ul>
-                </div>
-                <div class="footer-section">
-                    <h4>Support</h4>
-                    <ul>
-                        <li><a href="#">Help center</a></li>
-                        <li><a href="#">Contact us</a></li>
-                        <li><a href="#">Privacy policy</a></li>
-                    </ul>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p>&copy; 2025 WorkZone. All rights reserved.</p>
-            </div>
+                <button class="save-button" type="button" data-save-job="" aria-pressed="false"><span aria-hidden="true">♡</span></button>
+              </article>
+            </template>
+          </div>
+
+          <aside class="side-note" id="for-employers">
+            <span class="side-note-index">A NOTE FOR EMPLOYERS</span>
+            <h3>Need an extra pair of hands?</h3>
+            <p>Find people ready to help with the busy days, the big events and everything in between.</p>
+            <button class="text-link employer-link" type="button" data-preview="employer">Let’s find your people <span aria-hidden="true">↗</span></button>
+            <div class="side-note-stamp" aria-hidden="true"><span>GOOD<br>WORK<br>GOES<br>BOTH<br>WAYS</span></div>
+          </aside>
         </div>
+
+        <div class="load-more-wrap" id="loadMoreWrap" hidden>
+          <p id="loadMoreStatus"></p>
+          <button class="button button-secondary load-more-button" type="button" id="loadMoreButton">Show more work <span aria-hidden="true">↓</span></button>
+        </div>
+
+        <div class="empty-state" id="noResults" hidden>
+          <span class="empty-mark" aria-hidden="true">⌕</span>
+          <h3>No shifts found just yet.</h3>
+          <p>Try a different search or clear a filter to see more work.</p>
+          <button class="text-link" type="button" id="clearFilters">Clear filters <span aria-hidden="true">↗</span></button>
+        </div>
+      </section>
+
+      <section class="how-section" id="how-it-works" aria-labelledby="howTitle">
+        <div class="page-shell how-inner">
+          <div class="how-heading">
+            <p class="eyebrow section-eyebrow">Straightforward from the start</p>
+            <h2 id="howTitle">Your next shift<br>is three steps away.</h2>
+          </div>
+          <ol class="steps-list">
+            <li><span class="step-number">01</span><div><h3>Find your fit</h3><p>Search by place, kind of work or the hours you have free.</p></div></li>
+            <li><span class="step-number">02</span><div><h3>Get the details</h3><p>See the pay, schedule and location before you decide.</p></div></li>
+            <li><span class="step-number">03</span><div><h3>Make it yours</h3><p>Save the shifts you like and come back when you're ready.</p></div></li>
+          </ol>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="page-shell footer-inner">
+        <a class="brand footer-brand" href="#" aria-label="WorkZone home"><span class="brand-mark" aria-hidden="true">w.</span><span>workzone</span></a>
+        <p>Good work makes room for a good life.</p>
+        <span class="footer-meta">A WorkZone frontend preview · <span id="currentYear"></span></span>
+      </div>
     </footer>
 
-    <div id="loginModal" class="modal">
-        <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
-            <button class="close" type="button" aria-label="Close sign-in dialog" data-close-modal>&times;</button>
-            <h2 id="loginTitle">Sign In</h2>
-            <form class="auth-form" data-auth-form="login">
-                <div class="form-group">
-                    <label for="email">Email</label>
-                    <input type="email" id="email" name="email" required>
-                </div>
-                <div class="form-group">
-                    <label for="password">Password</label>
-                    <input type="password" id="password" name="password" required>
-                </div>
-                <button type="submit" class="btn btn-primary">Sign In</button>
-                <p class="form-message" role="status" aria-live="polite"></p>
-            </form>
-            <p class="auth-link">Don't have an account? <a href="#" data-open-modal="registerModal">Sign up</a></p>
-        </div>
-    </div>
+    <dialog class="preview-dialog" id="previewDialog" aria-labelledby="dialogTitle">
+      <form method="dialog">
+        <button class="dialog-close" aria-label="Close dialog">×</button>
+      </form>
+      <span class="dialog-mark" aria-hidden="true">w.</span>
+      <p class="eyebrow section-eyebrow">Coming in the next build</p>
+      <h2 id="dialogTitle">A little more time.</h2>
+      <p class="dialog-copy" id="dialogCopy">This feature is not connected yet. This preview does not send or store your information.</p>
+      <button class="button button-dark dialog-done" type="button" data-close-dialog>Got it</button>
+    </dialog>
 
-    <div id="registerModal" class="modal">
-        <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="registerTitle">
-            <button class="close" type="button" aria-label="Close registration dialog" data-close-modal>&times;</button>
-            <h2 id="registerTitle">Create Account</h2>
-            <form class="auth-form" data-auth-form="register">
-                <div class="form-group">
-                    <label for="regName">Full Name</label>
-                    <input type="text" id="regName" name="name" required>
-                </div>
-                <div class="form-group">
-                    <label for="regEmail">Email</label>
-                    <input type="email" id="regEmail" name="email" required>
-                </div>
-                <div class="form-group">
-                    <label for="regPassword">Password</label>
-                    <input type="password" id="regPassword" name="password" required>
-                </div>
-                <button type="submit" class="btn btn-primary">Create Account</button>
-                <p class="form-message" role="status" aria-live="polite"></p>
-            </form>
-            <p class="auth-link">Already have an account? <a href="#" data-open-modal="loginModal">Sign in</a></p>
-        </div>
-    </div>
-
-    <script src="script.js" defer></script>
-</body>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
 </html>
