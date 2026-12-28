@@ -19,7 +19,7 @@ WorkZone is a responsive temporary and part-time job-finding frontend served by 
 
 4. Open [http://localhost:3000](http://localhost:3000).
 
-Do not open `Index.html` directly or use a static-only preview server; the page needs the Express API for its shifts and location counts.
+Do not open `index.html` directly or use a static-only preview server; the page needs the Express API for its shifts and location counts.
 Use `npm run dev` to restart the server automatically when server files change. Use `npm test` to run the API tests.
 
 ## Features

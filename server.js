@@ -19,7 +19,7 @@ const allowedCategories = new Set(["hospitality", "retail", "delivery", "creativ
 app.disable("x-powered-by");
 
 app.get("/", (request, response) => {
-  response.sendFile(path.join(__dirname, "Index.html"));
+  response.sendFile(path.join(__dirname, "index.html"));
 });
 
 app.get("/styles.css", (request, response) => {

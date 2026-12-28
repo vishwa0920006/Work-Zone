@@ -17,6 +17,14 @@ after(async () => {
   });
 });
 
+test("serves the frontend from the lowercase index file", async () => {
+  const response = await fetch(`${baseUrl}/`);
+  const html = await response.text();
+
+  assert.equal(response.status, 200);
+  assert.match(html, /WorkZone/);
+});
+
 test("paginates the in-memory sample opportunities", async () => {
   const [summaryResponse, response] = await Promise.all([
     fetch(`${baseUrl}/api/v1/jobs/summary`),

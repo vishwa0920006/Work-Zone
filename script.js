@@ -138,7 +138,7 @@ async function readApiResponse(response) {
   const contentType = response.headers.get("content-type") || "";
   if (!contentType.includes("application/json")) {
     throw new Error(
-      "The Express API returned a web page instead of JSON. Run npm start in the Work-Zone folder, then open http://localhost:3000 instead of opening Index.html directly.",
+      "The Express API returned a web page instead of JSON. Run npm start in the Work-Zone folder, then open http://localhost:3000 instead of opening index.html directly.",
     );
   }
 
