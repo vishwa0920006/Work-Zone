@@ -110,13 +110,13 @@ test("loads the next page without repeating previous listings", async () => {
 
 test("combines location, category, and keyword filters", async () => {
   const response = await fetch(
-    `${baseUrl}/api/v1/jobs?location=mumbai&category=care&q=dog`,
+    `${baseUrl}/api/v1/jobs?location=mumbai&category=driving&q=driver`,
   );
   const payload = await response.json();
 
   assert.equal(response.status, 200);
   assert.ok(payload.count >= 1);
-  assert.ok(payload.data.every((job) => job.title.includes("dog walker")));
+  assert.ok(payload.data.every((job) => job.category === "driving"));
 });
 
 test("rejects unsupported locations", async () => {
@@ -125,6 +125,46 @@ test("rejects unsupported locations", async () => {
 
   assert.equal(response.status, 400);
   assert.equal(payload.error, "Choose a supported location.");
+});
+
+test("supports preview account signup, signin, me, and signout", async () => {
+  const signupResponse = await fetch(`${baseUrl}/api/v1/auth/signup`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      name: "Test Worker",
+      identity: "worker@example.com",
+      password: "preview123",
+    }),
+  });
+  const signup = await signupResponse.json();
+
+  assert.equal(signupResponse.status, 201);
+  assert.equal(signup.user.name, "Test Worker");
+  assert.ok(signup.token);
+
+  const meResponse = await fetch(`${baseUrl}/api/v1/auth/me`, {
+    headers: { Authorization: `Bearer ${signup.token}` },
+  });
+  assert.equal(meResponse.status, 200);
+
+  const signinResponse = await fetch(`${baseUrl}/api/v1/auth/signin`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      identity: "worker@example.com",
+      password: "preview123",
+    }),
+  });
+  const signin = await signinResponse.json();
+  assert.equal(signinResponse.status, 200);
+  assert.ok(signin.token);
+
+  const signoutResponse = await fetch(`${baseUrl}/api/v1/auth/signout`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${signin.token}` },
+  });
+  assert.equal(signoutResponse.status, 200);
 });
 
 test("rejects pagination limits outside the supported range", async () => {

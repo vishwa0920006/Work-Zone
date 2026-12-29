@@ -1,29 +1,22 @@
 const roles = [
-  { id: "cafe-crew", category: "hospitality", title: "Cafe crew member", company: "Sunday Market", initial: "S", mark: "mark-terracotta", pay: 900, unit: "/ shift" },
-  { id: "barista-helper", category: "hospitality", title: "Barista assistant", company: "Daily Crumb", initial: "D", mark: "mark-yellow", pay: 180, unit: "/ hour" },
-  { id: "kitchen-prep", category: "hospitality", title: "Kitchen prep assistant", company: "Salt & Sesame", initial: "S", mark: "mark-terracotta", pay: 750, unit: "/ shift" },
-  { id: "bakery-packing", category: "hospitality", title: "Bakery packing helper", company: "The Morning Loaf", initial: "M", mark: "mark-yellow", pay: 700, unit: "/ shift" },
-  { id: "catering-crew", category: "hospitality", title: "Catering service crew", company: "Good Gather Events", initial: "G", mark: "mark-rose", pay: 1100, unit: "/ event" },
-  { id: "shop-floor", category: "retail", title: "Shop floor assistant", company: "Paper & Pine", initial: "P", mark: "mark-blue", pay: 750, unit: "/ shift" },
-  { id: "stockroom", category: "retail", title: "Stockroom helper", company: "Sunday Market", initial: "S", mark: "mark-blue", pay: 800, unit: "/ shift" },
-  { id: "bookshop", category: "retail", title: "Bookshop weekend helper", company: "Margin Books", initial: "M", mark: "mark-lilac", pay: 700, unit: "/ shift" },
-  { id: "market-delivery", category: "delivery", title: "Market delivery partner", company: "Green Basket Co.", initial: "G", mark: "mark-leaf", pay: 180, unit: "/ hour" },
-  { id: "cycle-courier", category: "delivery", title: "Cycle courier", company: "Roundabout Local", initial: "R", mark: "mark-terracotta", pay: 160, unit: "/ hour" },
-  { id: "grocery-packing", category: "delivery", title: "Grocery packing helper", company: "Green Basket Co.", initial: "G", mark: "mark-leaf", pay: 650, unit: "/ shift" },
-  { id: "parcel-sorting", category: "delivery", title: "Parcel sorting assistant", company: "Parcel House", initial: "P", mark: "mark-blue", pay: 190, unit: "/ hour" },
-  { id: "dog-walker", category: "care", title: "Neighbourhood dog walker", company: "Good Paws Club", initial: "G", mark: "mark-leaf", pay: 350, unit: "/ walk" },
-  { id: "pet-visitor", category: "care", title: "Pet visit companion", company: "Good Paws Club", initial: "G", mark: "mark-leaf", pay: 450, unit: "/ visit" },
-  { id: "activity-helper", category: "care", title: "After-school activity helper", company: "Little Steps Learning", initial: "L", mark: "mark-yellow", pay: 600, unit: "/ day" },
-  { id: "study-buddy", category: "care", title: "Study club helper", company: "Little Steps Learning", initial: "L", mark: "mark-lilac", pay: 500, unit: "/ day" },
-  { id: "elder-companion", category: "care", title: "Elder companion visitor", company: "Kindred Home", initial: "K", mark: "mark-rose", pay: 800, unit: "/ visit" },
-  { id: "product-photo", category: "creative", title: "Product photo assistant", company: "Little Window Studio", initial: "L", mark: "mark-lilac", pay: 1800, unit: "/ day" },
-  { id: "social-media", category: "creative", title: "Social media assistant", company: "Mango House Studio", initial: "M", mark: "mark-lilac", pay: 2500, unit: "/ project" },
-  { id: "proofreader", category: "creative", title: "Short-form proofreader", company: "Mango House Studio", initial: "M", mark: "mark-blue", pay: 1000, unit: "/ project" },
-  { id: "event-setup", category: "hospitality", title: "Event setup assistant", company: "Good Gather Events", initial: "G", mark: "mark-rose", pay: 950, unit: "/ shift" },
-  { id: "event-host", category: "hospitality", title: "Event check-in host", company: "Table for Two", initial: "T", mark: "mark-terracotta", pay: 850, unit: "/ event" },
-  { id: "juice-bar", category: "hospitality", title: "Juice bar prep helper", company: "Sun Press", initial: "S", mark: "mark-yellow", pay: 700, unit: "/ shift" },
-  { id: "boutique", category: "retail", title: "Boutique floor assistant", company: "Indigo Lane", initial: "I", mark: "mark-lilac", pay: 850, unit: "/ shift" },
-  { id: "pop-up-sales", category: "retail", title: "Pop-up sales assistant", company: "Neighbourhood Collective", initial: "N", mark: "mark-rose", pay: 1000, unit: "/ day" },
+  { id: "delivery-boy", category: "delivery", title: "Delivery executive", company: "Swiggy Local", initial: "S", mark: "mark-terracotta", pay: 700, unit: "/ shift" },
+  { id: "e-rickshaw-driver", category: "driving", title: "E-rickshaw driver", company: "City Move", initial: "C", mark: "mark-yellow", pay: 900, unit: "/ shift" },
+  { id: "private-driver", category: "driving", title: "Part-time private driver", company: "QuickDrive", initial: "Q", mark: "mark-blue", pay: 1200, unit: "/ day" },
+  { id: "cab-driver", category: "driving", title: "Weekend cab driver", company: "Metro Cabs", initial: "M", mark: "mark-leaf", pay: 1100, unit: "/ shift" },
+  { id: "watchman", category: "security", title: "Night watchman", company: "Aaradhya Security", initial: "A", mark: "mark-lilac", pay: 1000, unit: "/ night" },
+  { id: "society-security", category: "security", title: "Society security guard", company: "Raksha Services", initial: "R", mark: "mark-blue", pay: 950, unit: "/ shift" },
+  { id: "parking-attendant", category: "security", title: "Parking attendant", company: "SafePark India", initial: "S", mark: "mark-rose", pay: 650, unit: "/ shift" },
+  { id: "housekeeping", category: "hospitality", title: "Housekeeping assistant", company: "UrbanStay", initial: "U", mark: "mark-terracotta", pay: 800, unit: "/ shift" },
+  { id: "catering-helper", category: "hospitality", title: "Catering helper", company: "Shaadi Rasoi", initial: "S", mark: "mark-yellow", pay: 900, unit: "/ event" },
+  { id: "store-helper", category: "retail", title: "Retail store helper", company: "Apna Kirana", initial: "A", mark: "mark-leaf", pay: 750, unit: "/ shift" },
+  { id: "billing-counter", category: "retail", title: "Billing counter assistant", company: "Bazaar Plus", initial: "B", mark: "mark-blue", pay: 850, unit: "/ shift" },
+  { id: "grocery-packer", category: "delivery", title: "Grocery packing assistant", company: "BigBasket Zone", initial: "B", mark: "mark-leaf", pay: 650, unit: "/ shift" },
+  { id: "event-setup", category: "hospitality", title: "Event setup crew", company: "Shubh Events", initial: "S", mark: "mark-rose", pay: 950, unit: "/ event" },
+  { id: "elder-care", category: "care", title: "Elder care assistant", company: "Saathi Home Care", initial: "S", mark: "mark-lilac", pay: 900, unit: "/ visit" },
+  { id: "child-care", category: "care", title: "After-school child helper", company: "Little India Learning", initial: "L", mark: "mark-yellow", pay: 700, unit: "/ day" },
+  { id: "office-boy", category: "care", title: "Office assistant", company: "Namma Services", initial: "N", mark: "mark-blue", pay: 700, unit: "/ day" },
+  { id: "data-entry", category: "creative", title: "Home-based data entry", company: "Digital Desk", initial: "D", mark: "mark-lilac", pay: 800, unit: "/ project" },
+  { id: "digital-support", category: "creative", title: "Freelance digital support", company: "Tech Sahay", initial: "T", mark: "mark-blue", pay: 1200, unit: "/ project" },
 ];
 
 const shifts = [
@@ -59,11 +52,7 @@ const remoteRoles = [
   { id: "description-editor", category: "creative", title: "Product description editor", company: "Mango House Studio", initial: "M", mark: "mark-lilac", pay: 1100, unit: "/ project" },
 ];
 
-const cityJobCounts = [];
-while (cityJobCounts.length < 7) {
-  const count = Math.floor(Math.random() * 41) + 50;
-  if (!cityJobCounts.includes(count)) cityJobCounts.push(count);
-}
+const cityJobCounts = [51, 72, 68, 55, 56, 61, 70];
 
 const cities = [
   {

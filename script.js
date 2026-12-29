@@ -26,6 +26,16 @@ const previewDialog = document.getElementById("previewDialog");
 const dialogTitle = document.getElementById("dialogTitle");
 const dialogCopy = document.getElementById("dialogCopy");
 const toast = document.getElementById("toast");
+const headerActions = document.getElementById("headerActions");
+const authForm = document.getElementById("authForm");
+const authName = document.getElementById("authName");
+const nameField = document.getElementById("nameField");
+const authIdentity = document.getElementById("authIdentity");
+const authPassword = document.getElementById("authPassword");
+const authSubmit = document.getElementById("authSubmit");
+const authSwitch = document.getElementById("authSwitch");
+const authError = document.getElementById("authError");
+const dialogEyebrow = document.getElementById("dialogEyebrow");
 const menuToggle = document.querySelector(".menu-toggle");
 const primaryNav = document.getElementById("primaryNav");
 const savedJobs = new Set();
@@ -47,6 +57,66 @@ let activeRequest;
 let requestNumber = 0;
 let searchTimeout;
 let toastTimeout;
+let authMode = "signin";
+let currentUser = null;
+
+function getPreviewUsers() {
+  try {
+    return JSON.parse(localStorage.getItem("workzone-preview-users") || "{}");
+  } catch {
+    return {};
+  }
+}
+
+function savePreviewUsers(users) {
+  localStorage.setItem("workzone-preview-users", JSON.stringify(users));
+}
+
+function setCurrentUser(user) {
+  currentUser = user;
+  if (user) {
+    sessionStorage.setItem("workzone-session-user", JSON.stringify(user));
+  } else {
+    sessionStorage.removeItem("workzone-session-user");
+  }
+  renderAuthState();
+}
+
+function renderAuthState() {
+  if (!headerActions) return;
+
+  if (currentUser) {
+    const firstName = currentUser.name.split(/\s+/)[0];
+    headerActions.innerHTML =
+      `<button class="text-button" type="button" id="accountButton">${firstName}</button>` +
+      `<button class="button button-dark button-small" type="button" id="signoutButton">Sign out</button>`;
+    document.getElementById("signoutButton").addEventListener("click", signOut);
+  } else {
+    headerActions.innerHTML =
+      `<button class="text-button" type="button" data-preview="signin">Sign in</button>` +
+      `<button class="button button-dark button-small" type="button" data-preview="signup">Sign up <span aria-hidden="true">↗</span></button>`;
+    headerActions.querySelectorAll("[data-preview]").forEach((button) => {
+      button.addEventListener("click", () => openPreviewDialog(button.dataset.preview));
+    });
+  }
+}
+
+async function signOut() {
+  const token = sessionStorage.getItem("workzone-api-token");
+  try {
+    if (token) {
+      await fetch("/api/v1/auth/signout", {
+        method: "POST",
+        headers: { Authorization: `Bearer ${token}` },
+      });
+    }
+  } catch {
+    // Static hosting can sign out entirely through local browser state.
+  }
+  sessionStorage.removeItem("workzone-api-token");
+  setCurrentUser(null);
+  showToast("Signed out.");
+}
 
 function createJobCard(job) {
   const card = jobCardTemplate.content.firstElementChild.cloneNode(true);
@@ -303,17 +373,31 @@ function openPreviewDialog(action) {
     dialogTitle.textContent = "Good teams start here.";
     dialogCopy.textContent =
       "Employer tools are part of the next build. This frontend preview will not publish a job or collect your information.";
-  } else if (action === "signin") {
-    dialogTitle.textContent = "Sign in is coming soon.";
-    dialogCopy.textContent =
-      "Account access is not connected yet. This preview will not collect or save your information.";
-  } else if (action === "signup") {
-    dialogTitle.textContent = "Create an account soon.";
-    dialogCopy.textContent =
-      "Account creation is not connected yet. This preview will not collect or save your information.";
+  } else {
+    setAuthMode(action === "signup" ? "signup" : "signin");
   }
 
   previewDialog.showModal();
+}
+
+function setAuthMode(mode) {
+  authMode = mode;
+  authError.hidden = true;
+  authError.textContent = "";
+  authForm.reset();
+  const isSignup = mode === "signup";
+  nameField.hidden = !isSignup;
+  authName.required = isSignup;
+  authPassword.autocomplete = isSignup ? "new-password" : "current-password";
+  dialogEyebrow.textContent = isSignup ? "Create your account" : "WorkZone account";
+  dialogTitle.textContent = isSignup ? "Start your work search." : "Welcome back.";
+  dialogCopy.textContent = isSignup
+    ? "Create a preview account for this browser. A database will be connected later."
+    : "Sign in to save shifts and keep your profile for this visit.";
+  authSubmit.textContent = isSignup ? "Create account" : "Sign in";
+  authSwitch.textContent = isSignup
+    ? "Already have an account? Sign in"
+    : "New to WorkZone? Create an account";
 }
 
 function distanceInKilometers(latitude, longitude, city) {
@@ -593,6 +677,80 @@ document.querySelectorAll("[data-preview]").forEach((button) => {
   button.addEventListener("click", () => openPreviewDialog(button.dataset.preview));
 });
 
+authSwitch.addEventListener("click", () => {
+  setAuthMode(authMode === "signup" ? "signin" : "signup");
+});
+
+authForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const name = authName.value.trim();
+  const identity = authIdentity.value.trim();
+  const password = authPassword.value;
+
+  if (authMode === "signup" && name.length < 2) {
+    authError.textContent = "Enter your full name.";
+    authError.hidden = false;
+    return;
+  }
+  if (!identity) {
+    authError.textContent = "Enter your email or phone number.";
+    authError.hidden = false;
+    return;
+  }
+  if (password.length < 6) {
+    authError.textContent = "Password must be at least 6 characters.";
+    authError.hidden = false;
+    return;
+  }
+
+  authSubmit.disabled = true;
+  authError.hidden = true;
+
+  try {
+    const response = await fetch(`/api/v1/auth/${authMode}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name, identity, password }),
+    });
+    const payload = await readApiResponse(response);
+    if (!response.ok) throw new Error(payload.error || "Account access failed.");
+
+    sessionStorage.setItem("workzone-api-token", payload.token);
+    setCurrentUser(payload.user);
+  } catch (error) {
+    const users = getPreviewUsers();
+    const key = identity.toLocaleLowerCase();
+
+    if (authMode === "signup") {
+      if (users[key]) {
+        authError.textContent = "An account with these details already exists.";
+        authError.hidden = false;
+        authSubmit.disabled = false;
+        return;
+      }
+      const user = { id: `preview-${Date.now()}`, name, identity: key };
+      users[key] = { ...user, password };
+      savePreviewUsers(users);
+      setCurrentUser(user);
+    } else {
+      const user = users[key];
+      if (!user || user.password !== password) {
+        authError.textContent = "The email or password is incorrect.";
+        authError.hidden = false;
+        authSubmit.disabled = false;
+        return;
+      }
+      setCurrentUser({ id: user.id, name: user.name, identity: user.identity });
+    }
+  } finally {
+    authSubmit.disabled = false;
+  }
+
+  previewDialog.close();
+  showToast(authMode === "signup" ? "Account created." : "Signed in.");
+});
+
 document.querySelectorAll("[data-close-dialog]").forEach((button) => {
   button.addEventListener("click", () => previewDialog.close());
 });
@@ -624,5 +782,12 @@ primaryNav.querySelectorAll("a").forEach((link) => {
 
 document.getElementById("currentYear").textContent = String(new Date().getFullYear());
 jobsGrid.replaceChildren();
+try {
+  const savedSessionUser = JSON.parse(sessionStorage.getItem("workzone-session-user") || "null");
+  if (savedSessionUser) setCurrentUser(savedSessionUser);
+  else renderAuthState();
+} catch {
+  renderAuthState();
+}
 void loadLocationCounts();
 void loadJobs();

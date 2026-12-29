@@ -1,5 +1,6 @@
 const express = require("express");
 const path = require("node:path");
+const crypto = require("node:crypto");
 const { jobs, locationCounts } = require("./server/data/jobs");
 
 const app = express();
@@ -14,9 +15,33 @@ const allowedLocations = new Set([
   "pune",
   "remote",
 ]);
-const allowedCategories = new Set(["hospitality", "retail", "delivery", "creative", "care"]);
+const allowedCategories = new Set([
+  "hospitality",
+  "retail",
+  "delivery",
+  "creative",
+  "care",
+  "driving",
+  "security",
+]);
 
 app.disable("x-powered-by");
+app.use(express.json({ limit: "16kb" }));
+
+const previewUsers = new Map();
+const previewSessions = new Map();
+
+function passwordHash(password) {
+  return crypto.createHash("sha256").update(password).digest("hex");
+}
+
+function authUser(request) {
+  const authorization = request.get("authorization") || "";
+  const token = authorization.startsWith("Bearer ") ? authorization.slice(7) : "";
+  const session = previewSessions.get(token);
+  if (!session) return null;
+  return [...previewUsers.values()].find((user) => user.id === session.userId) || null;
+}
 
 app.get("/", (request, response) => {
   response.sendFile(path.join(__dirname, "index.html"));
@@ -36,6 +61,74 @@ app.get("/static-data.js", (request, response) => {
 
 app.get("/api/v1/health", (request, response) => {
   response.json({ status: "ok", service: "workzone-api" });
+});
+
+app.post("/api/v1/auth/signup", (request, response) => {
+  const name = typeof request.body?.name === "string" ? request.body.name.trim() : "";
+  const identity =
+    typeof request.body?.identity === "string" ? request.body.identity.trim().toLocaleLowerCase() : "";
+  const password =
+    typeof request.body?.password === "string" ? request.body.password : "";
+
+  if (name.length < 2 || name.length > 60) {
+    return response.status(400).json({ error: "Enter your full name." });
+  }
+  if (identity.length < 3 || identity.length > 100) {
+    return response.status(400).json({ error: "Enter a valid email or phone number." });
+  }
+  if (password.length < 6 || password.length > 72) {
+    return response.status(400).json({ error: "Password must be at least 6 characters." });
+  }
+  if (previewUsers.has(identity)) {
+    return response.status(409).json({ error: "An account with these details already exists." });
+  }
+
+  const user = {
+    id: crypto.randomUUID(),
+    name,
+    identity,
+    passwordHash: passwordHash(password),
+  };
+  previewUsers.set(identity, user);
+  const token = crypto.randomBytes(32).toString("hex");
+  previewSessions.set(token, { userId: user.id });
+
+  response.status(201).json({
+    token,
+    user: { id: user.id, name: user.name, identity: user.identity },
+  });
+});
+
+app.post("/api/v1/auth/signin", (request, response) => {
+  const identity =
+    typeof request.body?.identity === "string" ? request.body.identity.trim().toLocaleLowerCase() : "";
+  const password =
+    typeof request.body?.password === "string" ? request.body.password : "";
+  const user = previewUsers.get(identity);
+
+  if (!user || user.passwordHash !== passwordHash(password)) {
+    return response.status(401).json({ error: "The email or password is incorrect." });
+  }
+
+  const token = crypto.randomBytes(32).toString("hex");
+  previewSessions.set(token, { userId: user.id });
+  response.json({
+    token,
+    user: { id: user.id, name: user.name, identity: user.identity },
+  });
+});
+
+app.post("/api/v1/auth/signout", (request, response) => {
+  const authorization = request.get("authorization") || "";
+  const token = authorization.startsWith("Bearer ") ? authorization.slice(7) : "";
+  previewSessions.delete(token);
+  response.json({ ok: true });
+});
+
+app.get("/api/v1/auth/me", (request, response) => {
+  const user = authUser(request);
+  if (!user) return response.status(401).json({ error: "Please sign in again." });
+  response.json({ user: { id: user.id, name: user.name, identity: user.identity } });
 });
 
 app.get("/api/v1/jobs/summary", (request, response) => {

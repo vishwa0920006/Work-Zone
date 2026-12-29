@@ -30,9 +30,9 @@
           <a href="#for-employers">For employers</a>
         </nav>
 
-        <div class="header-actions">
-          <button class="text-button" type="button" data-preview="signin">Sign in</button>
-          <button class="button button-dark button-small" type="button" data-preview="signup">Sign up <span aria-hidden="true">↗</span></button>
+        <div class="header-actions" id="headerActions">
+          <button class="text-button" type="button" data-preview="signin" id="signinButton">Sign in</button>
+          <button class="button button-dark button-small" type="button" data-preview="signup" id="signupButton">Sign up <span aria-hidden="true">↗</span></button>
         </div>
 
       </div>
@@ -131,6 +131,8 @@
             <button class="filter-chip" type="button" data-filter="hospitality" aria-pressed="false">Hospitality</button>
             <button class="filter-chip" type="button" data-filter="retail" aria-pressed="false">Retail</button>
             <button class="filter-chip" type="button" data-filter="delivery" aria-pressed="false">Delivery</button>
+            <button class="filter-chip" type="button" data-filter="driving" aria-pressed="false">Driving</button>
+            <button class="filter-chip" type="button" data-filter="security" aria-pressed="false">Watchman & security</button>
             <button class="filter-chip" type="button" data-filter="creative" aria-pressed="false">Creative</button>
             <button class="filter-chip" type="button" data-filter="care" aria-pressed="false">Care</button>
             <button class="filter-chip saved-filter" type="button" data-filter="saved" aria-pressed="false">
@@ -329,14 +331,28 @@
     </footer>
 
     <dialog class="preview-dialog" id="previewDialog" aria-labelledby="dialogTitle">
-      <form method="dialog">
-        <button class="dialog-close" aria-label="Close dialog">×</button>
-      </form>
+      <button class="dialog-close" type="button" aria-label="Close dialog" data-close-dialog>×</button>
       <span class="dialog-mark" aria-hidden="true">w.</span>
-      <p class="eyebrow section-eyebrow">Coming in the next build</p>
-      <h2 id="dialogTitle">A little more time.</h2>
-      <p class="dialog-copy" id="dialogCopy">This feature is not connected yet. This preview does not send or store your information.</p>
-      <button class="button button-dark dialog-done" type="button" data-close-dialog>Got it</button>
+      <p class="eyebrow section-eyebrow" id="dialogEyebrow">WorkZone account</p>
+      <h2 id="dialogTitle">Welcome back.</h2>
+      <p class="dialog-copy" id="dialogCopy">Sign in to save shifts and keep your profile for this visit.</p>
+      <form class="auth-form" id="authForm" novalidate>
+        <label id="nameField" hidden>
+          <span>Full name</span>
+          <input id="authName" name="name" type="text" autocomplete="name" maxlength="60" placeholder="Your full name">
+        </label>
+        <label>
+          <span>Email or phone</span>
+          <input id="authIdentity" name="identity" type="text" autocomplete="username" maxlength="100" placeholder="you@example.com or 98765 43210" required>
+        </label>
+        <label>
+          <span>Password</span>
+          <input id="authPassword" name="password" type="password" autocomplete="current-password" minlength="6" maxlength="72" placeholder="At least 6 characters" required>
+        </label>
+        <p class="auth-error" id="authError" role="alert" hidden></p>
+        <button class="button button-dark dialog-done" type="submit" id="authSubmit">Sign in</button>
+      </form>
+      <button class="auth-switch" type="button" id="authSwitch">New to WorkZone? Create an account</button>
     </dialog>
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>

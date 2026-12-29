@@ -1,25 +1,23 @@
 (function () {
   const roles = [
-    ["cafe-crew", "hospitality", "Cafe crew member", "Sunday Market", "S", "mark-terracotta", 900, "/ shift"],
-    ["barista-helper", "hospitality", "Barista assistant", "Daily Crumb", "D", "mark-yellow", 180, "/ hour"],
-    ["kitchen-prep", "hospitality", "Kitchen prep assistant", "Salt & Sesame", "S", "mark-terracotta", 750, "/ shift"],
-    ["bakery-packing", "hospitality", "Bakery packing helper", "The Morning Loaf", "M", "mark-yellow", 700, "/ shift"],
-    ["catering-crew", "hospitality", "Catering service crew", "Good Gather Events", "G", "mark-rose", 1100, "/ event"],
-    ["shop-floor", "retail", "Shop floor assistant", "Paper & Pine", "P", "mark-blue", 750, "/ shift"],
-    ["stockroom", "retail", "Stockroom helper", "Sunday Market", "S", "mark-blue", 800, "/ shift"],
-    ["bookshop", "retail", "Bookshop weekend helper", "Margin Books", "M", "mark-lilac", 700, "/ shift"],
-    ["market-delivery", "delivery", "Market delivery partner", "Green Basket Co.", "G", "mark-leaf", 180, "/ hour"],
-    ["cycle-courier", "delivery", "Cycle courier", "Roundabout Local", "R", "mark-terracotta", 160, "/ hour"],
-    ["grocery-packing", "delivery", "Grocery packing helper", "Green Basket Co.", "G", "mark-leaf", 650, "/ shift"],
-    ["parcel-sorting", "delivery", "Parcel sorting assistant", "Parcel House", "P", "mark-blue", 190, "/ hour"],
-    ["dog-walker", "care", "Neighbourhood dog walker", "Good Paws Club", "G", "mark-leaf", 350, "/ walk"],
-    ["pet-visitor", "care", "Pet visit companion", "Good Paws Club", "G", "mark-leaf", 450, "/ visit"],
-    ["activity-helper", "care", "After-school activity helper", "Little Steps Learning", "L", "mark-yellow", 600, "/ day"],
-    ["study-buddy", "care", "Study club helper", "Little Steps Learning", "L", "mark-lilac", 500, "/ day"],
-    ["elder-companion", "care", "Elder companion visitor", "Kindred Home", "K", "mark-rose", 800, "/ visit"],
-    ["product-photo", "creative", "Product photo assistant", "Little Window Studio", "L", "mark-lilac", 1800, "/ day"],
-    ["social-media", "creative", "Social media assistant", "Mango House Studio", "M", "mark-lilac", 2500, "/ project"],
-    ["proofreader", "creative", "Short-form proofreader", "Mango House Studio", "M", "mark-blue", 1000, "/ project"],
+    ["delivery-boy", "delivery", "Delivery executive", "Swiggy Local", "S", "mark-orange", 700, "/ shift"],
+    ["e-rickshaw-driver", "driving", "E-rickshaw driver", "City Move", "C", "mark-yellow", 900, "/ shift"],
+    ["private-driver", "driving", "Part-time private driver", "QuickDrive", "Q", "mark-blue", 1200, "/ day"],
+    ["cab-driver", "driving", "Weekend cab driver", "Metro Cabs", "M", "mark-leaf", 1100, "/ shift"],
+    ["watchman", "security", "Night watchman", "Aaradhya Security", "A", "mark-lilac", 1000, "/ night"],
+    ["society-security", "security", "Society security guard", "Raksha Services", "R", "mark-blue", 950, "/ shift"],
+    ["parking-attendant", "security", "Parking attendant", "SafePark India", "S", "mark-rose", 650, "/ shift"],
+    ["housekeeping", "hospitality", "Housekeeping assistant", "UrbanStay", "U", "mark-terracotta", 800, "/ shift"],
+    ["catering-helper", "hospitality", "Catering helper", "Shaadi Rasoi", "S", "mark-yellow", 900, "/ event"],
+    ["store-helper", "retail", "Retail store helper", "Apna Kirana", "A", "mark-leaf", 750, "/ shift"],
+    ["billing-counter", "retail", "Billing counter assistant", "Bazaar Plus", "B", "mark-blue", 850, "/ shift"],
+    ["grocery-packer", "delivery", "Grocery packing assistant", "BigBasket Zone", "B", "mark-leaf", 650, "/ shift"],
+    ["event-setup", "hospitality", "Event setup crew", "Shubh Events", "S", "mark-rose", 950, "/ event"],
+    ["elder-care", "care", "Elder care assistant", "Saathi Home Care", "S", "mark-lilac", 900, "/ visit"],
+    ["child-care", "care", "After-school child helper", "Little India Learning", "L", "mark-yellow", 700, "/ day"],
+    ["office-boy", "care", "Office assistant", "Namma Services", "N", "mark-blue", 700, "/ day"],
+    ["data-entry", "creative", "Home-based data entry", "Digital Desk", "D", "mark-lilac", 800, "/ project"],
+    ["digital-support", "creative", "Freelance digital support", "Tech Sahay", "T", "mark-blue", 1200, "/ project"],
   ];
 
   const shifts = [
@@ -31,12 +29,12 @@
 
   const cities = [
     ["bengaluru", "Bengaluru", 1.05, 51, ["Indiranagar", "Jayanagar", "Koramangala", "Whitefield", "Malleshwaram"]],
-    ["chennai", "Chennai", 1, 73, ["Adyar", "T Nagar", "Velachery", "Anna Nagar", "Nungambakkam"]],
-    ["delhi", "Delhi", 1.08, 86, ["Hauz Khas", "Saket", "Connaught Place", "Lajpat Nagar", "Dwarka"]],
+    ["chennai", "Chennai", 1, 72, ["Adyar", "T Nagar", "Velachery", "Anna Nagar", "Nungambakkam"]],
+    ["delhi", "Delhi", 1.08, 68, ["Hauz Khas", "Saket", "Connaught Place", "Lajpat Nagar", "Dwarka"]],
     ["hyderabad", "Hyderabad", 1.03, 55, ["Jubilee Hills", "Gachibowli", "HITEC City", "Secunderabad", "Banjara Hills"]],
     ["mumbai", "Mumbai", 1.12, 56, ["Bandra", "Andheri", "Powai", "Dadar", "Colaba"]],
     ["pune", "Pune", 1, 61, ["Kothrud", "Baner", "Koregaon Park", "Viman Nagar", "Hinjawadi"]],
-    ["remote", "Remote", 1, 80, ["Work from anywhere"]],
+    ["remote", "Remote", 1, 70, ["Work from anywhere"]],
   ];
 
   function roleData(role) {
