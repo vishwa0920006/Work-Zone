@@ -30,6 +30,10 @@ app.get("/script.js", (request, response) => {
   response.sendFile(path.join(__dirname, "script.js"));
 });
 
+app.get("/static-data.js", (request, response) => {
+  response.sendFile(path.join(__dirname, "static-data.js"));
+});
+
 app.get("/api/v1/health", (request, response) => {
   response.json({ status: "ok", service: "workzone-api" });
 });

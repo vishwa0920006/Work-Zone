@@ -145,6 +145,34 @@ async function readApiResponse(response) {
   return response.json();
 }
 
+function getStaticJobsPayload(location, category, search, page, limit) {
+  if (!window.WorkZoneStaticData) return null;
+
+  const searchText = search.trim().toLocaleLowerCase();
+  const filteredJobs = window.WorkZoneStaticData.jobs.filter((job) => {
+    const matchesLocation = location === "all" || job.location === location;
+    const matchesCategory = !category || job.category === category;
+    const matchesSearch =
+      !searchText ||
+      [job.title, job.company, job.area, job.schedule, job.category]
+        .join(" ")
+        .toLocaleLowerCase()
+        .includes(searchText);
+
+    return matchesLocation && matchesCategory && matchesSearch;
+  });
+
+  const start = (page - 1) * limit;
+  const results = filteredJobs.slice(start, start + limit);
+  return {
+    data: results,
+    count: results.length,
+    total: filteredJobs.length,
+    page,
+    pages: Math.ceil(filteredJobs.length / limit),
+  };
+}
+
 function showJobLoadError(message, keepCurrentResults) {
   apiErrorMessage.textContent = message;
   apiError.hidden = false;
@@ -225,6 +253,27 @@ async function loadJobs(location = selectedLocation, { append = false } = {}) {
     return true;
   } catch (error) {
     if (error.name === "AbortError") return false;
+
+    const category =
+      activeFilter !== "all" && activeFilter !== "saved" ? activeFilter : undefined;
+    const staticPayload = getStaticJobsPayload(
+      location,
+      category,
+      searchInput.value,
+      requestedPage,
+      location === "all" ? 50 : 6,
+    );
+
+    if (staticPayload) {
+      displayedJobs = append
+        ? displayedJobs.concat(staticPayload.data)
+        : staticPayload.data;
+      currentPage = staticPayload.page;
+      totalJobs = staticPayload.total;
+      totalPages = staticPayload.pages;
+      renderJobs(displayedJobs);
+      return true;
+    }
 
     const message = connectionFailure
       ? "WorkZone could not reach its API. Start the server with npm start, then try again."
@@ -327,7 +376,23 @@ async function loadLocationCounts() {
       );
     }
   } catch (error) {
-    setLocationStatus(`WorkZone could not load location counts: ${error.message}`);
+    if (!window.WorkZoneStaticData) {
+      setLocationStatus(`WorkZone could not load location counts: ${error.message}`);
+      return;
+    }
+
+    for (const option of locationOptions) {
+      const location = option.dataset.locationChoice;
+      const count = window.WorkZoneStaticData.locationCounts[location];
+      if (Number.isInteger(count)) {
+        option.querySelector("[data-location-count]").textContent =
+          count.toLocaleString("en-IN");
+        option.setAttribute(
+          "aria-label",
+          `${option.dataset.locationName}, ${count} sample shifts`,
+        );
+      }
+    }
   }
 }
 
